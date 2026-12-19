@@ -1,0 +1,20 @@
+{
+  "name": "OTG Mouse",
+  "description": "Adds USB/OTG mouse support: move the mouse to look around, click to attack/use, scroll to change hotbar slot.",
+  "version": "1.0.0",
+  "author": "You",
+  "target": ["client"],
+  "permissions": ["control"],
+  "settings": [
+    {"type": "header", "label": "Mouse"},
+    {"id": "enabled", "type": "toggle", "label": "Enable OTG mouse", "description": "Capture the mouse during gameplay. Menus, chat and the inventory release it automatically.", "default": true},
+    {"id": "sensitivity", "type": "number", "label": "Sensitivity", "default": 1.0, "min": 0.1, "max": 5.0, "step": 0.1},
+    {"id": "invert_y", "type": "toggle", "label": "Invert Y axis", "default": false},
+    {"id": "mode", "type": "choice", "label": "Movement reporting", "description": "Delta: the host sends how far the mouse moved. Absolute: the host sends the cursor position. Use /otgmouse debug to see which one your device reports.", "default": "Delta",
+     "choices": [{"value": "Delta", "label": "Delta (relative)"}, {"value": "Absolute", "label": "Absolute (cursor position)"}]},
+    {"type": "header", "label": "Buttons"},
+    {"id": "buttons", "type": "toggle", "label": "Left click attacks / breaks, right click uses", "default": true},
+    {"id": "wheel", "type": "toggle", "label": "Scroll wheel changes hotbar slot", "default": true},
+    {"id": "reverse_wheel", "type": "toggle", "label": "Reverse scroll direction", "default": false}
+  ]
+}
