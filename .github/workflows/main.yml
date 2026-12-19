@@ -1,0 +1,21 @@
+name: Build plugin
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: theperlinproject/perlin-api
+          path: perlin-api
+      - uses: mymindstorm/setup-emsdk@v14
+      - run: sh perlin-api/build.sh otg_mouse.cpp build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: otg_mouse
+          path: |
+            build/otg_mouse.wasm
+            build/otg_mouse.json
