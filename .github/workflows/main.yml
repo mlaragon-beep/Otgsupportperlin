@@ -1,4 +1,4 @@
-name: Build plugin
+name: Build plugins
 on:
   push:
   workflow_dispatch:
@@ -13,9 +13,13 @@ jobs:
           path: perlin-api
       - uses: mymindstorm/setup-emsdk@v14
       - run: sh perlin-api/build.sh otg_mouse.cpp build
+      - run: sh perlin-api/build.sh mouse_clicks.cpp build
       - uses: actions/upload-artifact@v4
         with:
-          name: otg_mouse
+          name: plugins
           path: |
             build/otg_mouse.wasm
             build/otg_mouse.json
+            build/mouse_clicks.wasm
+            build/mouse_clicks.json
+
